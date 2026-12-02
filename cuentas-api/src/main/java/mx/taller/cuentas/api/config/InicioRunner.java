@@ -11,5 +11,6 @@ public class InicioRunner implements CommandLineRunner{
     @Override
     public void run(String... args) throws Exception {
         System.out.println("Aplicacion iniciada correctamente");
+        log.debug("Aplicacion con DEBUGS");
     }
 }
