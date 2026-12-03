@@ -3,7 +3,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import org.springframework.stereotype.Service;
 import mx.taller.cuentas.service.NumeroCuentaService;
 
-//@Service
+@Service
 public class NumeroCuentaServiceImpl implements NumeroCuentaService {
     private final AtomicLong contador=new AtomicLong (1_000_000_000L);
 
