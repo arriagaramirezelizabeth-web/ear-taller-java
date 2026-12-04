@@ -13,7 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-//import mx.taller.cuentas.api.exception.DatoInvalidoException;
+import mx.taller.cuentas.api.exception.DatoInvalidoException;
 import mx.taller.cuentas.api.exception.SaldoInsuficienteException;
 
 public class CuentaTest {
@@ -23,7 +23,7 @@ private Cuenta cuenta;
 public void preparar(){
     cuenta= new Cuenta ("1000000000", "Rocio Juarez", new BigDecimal ("100.00") );
 }
-//Creo mi primera pruebac
+//Creo mi primera prueba
 @Test 
     @DisplayName("Ciclo 1: guarda el numero y nace sin id")
     public void crearCreada(){
@@ -39,6 +39,29 @@ public void preparar(){
             ()-> cuenta.cargar(new BigDecimal("100.01")));
         assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("100.00")));
 
+    }
+//2da prueba
+@Test
+    @DisplayName("Ciclo 2: no permite crear una cuenta con titular vacío o nulo")
+    void crearCuentaConTitularInvalido() {
+        assertAll(
+            () -> assertThrows(
+                DatoInvalidoException.class,
+                () -> new Cuenta(
+                    "1000000000",
+                    "  ",
+                    new BigDecimal("100.00")
+                )
+            ),
+            () -> assertThrows(
+                DatoInvalidoException.class,
+                () -> new Cuenta(
+                    "1000000000",
+                    null,
+                    new BigDecimal("100.00")
+                )
+            )
+        );
     }
 
 }
