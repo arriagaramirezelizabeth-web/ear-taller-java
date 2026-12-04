@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import lombok.Getter;
 import mx.taller.cuentas.api.exception.SaldoInsuficienteException;
 import mx.taller.cuentas.api.exception.DatoInvalidoException;
+import mx.taller.cuentas.api.exception.MontoInvalidoException;
 
 //si se pone el setter o getter a nivel cuenta genera de todo, pero si solo quiero uno se los puedo poner. anivel atributo
 @Getter 
@@ -23,7 +24,12 @@ public class Cuenta {
                 "El nombre es obligatorio"
             );
         }
-
+        //Ciclo 3
+        if ( saldo.compareTo(BigDecimal.ZERO)<0 ) {
+            throw new MontoInvalidoException(
+                "No puedes tener saldo negativo"
+            );
+        }
         this.numero = numero;
         this.nombre = nombre;
         this.saldo = saldo;
