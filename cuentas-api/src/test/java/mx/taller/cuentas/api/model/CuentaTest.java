@@ -130,5 +130,15 @@ public void preparar(){
 
         assertEquals(0,
             cuenta.getSaldo().compareTo(new BigDecimal("100.00")));
-}
+    }
+    @Test
+    @DisplayName("Ciclo 8: cargar más del saldo lanza excepción")
+    void cargarSaldoInsuficiente() {
+
+        assertThrows(SaldoInsuficienteException.class,
+            () -> cuenta.cargar(new BigDecimal("100.01")));
+
+        assertEquals(0,
+            cuenta.getSaldo().compareTo(new BigDecimal("100.00")));
+    }
 }
