@@ -36,11 +36,17 @@ public class Cuenta {
     }
     // Ciclo 8
     public void cargar(BigDecimal monto) {
+        //Cliclo 7:
+        if (monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
+         throw new MontoInvalidoException("El monto debe ser mayor que cero");
+        }
+        //ciclo 8 
         if(saldo.compareTo(monto)<0){
             throw new SaldoInsuficienteException("Saldo insuficiente ");
         }
         //parte del ciclo 6, substract quita el monto 
         saldo = saldo.subtract(monto);  
+    
     }
     //Cliclo 4: abonar 
     public void abonar(BigDecimal monto) {

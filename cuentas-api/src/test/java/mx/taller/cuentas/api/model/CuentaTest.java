@@ -115,5 +115,20 @@ public void preparar(){
 
         assertEquals(0,
             cuenta.getSaldo().compareTo(new BigDecimal("70.00")));
+    }
+
+    //Prueba 7: Cargar monto invalido
+    @Test
+    @DisplayName("Ciclo 7: cargar cero o negativo lanza excepción")
+    void cargarMontoInvalido() {
+
+        assertThrows(MontoInvalidoException.class,
+            () -> cuenta.cargar(BigDecimal.ZERO));
+
+        assertThrows(MontoInvalidoException.class,
+            () -> cuenta.cargar(new BigDecimal("-30.00")));
+
+        assertEquals(0,
+            cuenta.getSaldo().compareTo(new BigDecimal("100.00")));
 }
 }
