@@ -75,7 +75,7 @@ public void preparar(){
         );
     }
 
-//prueba 4
+    //prueba 4
     @Test
     @DisplayName("Ciclo 4: abonar incrementa el saldo de la cuenta")
         void abonarIncrementaSaldo() {
@@ -92,4 +92,18 @@ public void preparar(){
         );
     }
 
+    //Prueba 5: Monto invalido 
+    @Test
+    @DisplayName("Ciclo 5: abonar cero o negativo lanza excepción")
+    void abonarMontoInvalido() {
+        //assertThrows: verifica que se lance la excepción esperada con Zero y -50
+        assertThrows(MontoInvalidoException.class,
+            () -> cuenta.abonar(BigDecimal.ZERO));
+        assertThrows(MontoInvalidoException.class,
+            () -> cuenta.abonar(new BigDecimal("-50.00")));
+        //assertEquals verifica que no haya cambaido el saldo y compareTo: comprueba que el saldo siga siendo $100.
+        assertEquals(0,
+            cuenta.getSaldo().compareTo(new BigDecimal("100.00")));
+    }
+    
 }

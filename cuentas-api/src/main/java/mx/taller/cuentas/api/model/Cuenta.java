@@ -43,7 +43,12 @@ public class Cuenta {
     }
     //Cliclo 4: abonar 
     public void abonar(BigDecimal monto) {
+        // Adicion Ciclo 5 
+        if (monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
+        throw new MontoInvalidoException(
+            "El monto debe ser mayor que cero");
+        }
         saldo = saldo.add(monto);
     }
-
+    //
 }
