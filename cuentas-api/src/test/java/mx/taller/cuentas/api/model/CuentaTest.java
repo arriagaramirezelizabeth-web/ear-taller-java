@@ -105,5 +105,15 @@ public void preparar(){
         assertEquals(0,
             cuenta.getSaldo().compareTo(new BigDecimal("100.00")));
     }
-    
+
+    //Prueba 6: Cargar monto 
+    @Test
+    @DisplayName("Ciclo 6: cargar disminuye el saldo de la cuenta")
+    void cargarDisminuyeSaldo() {
+        //llamo al metodo cargar y le paso monto 30 
+        cuenta.cargar(new BigDecimal("30.00"));
+
+        assertEquals(0,
+            cuenta.getSaldo().compareTo(new BigDecimal("70.00")));
+}
 }

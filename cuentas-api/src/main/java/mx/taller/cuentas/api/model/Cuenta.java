@@ -34,11 +34,12 @@ public class Cuenta {
         this.nombre = nombre;
         this.saldo = saldo;
     }
-
+    // Ciclo 8
     public void cargar(BigDecimal monto) {
         if(saldo.compareTo(monto)<0){
             throw new SaldoInsuficienteException("Saldo insuficiente ");
         }
+        //parte del ciclo 6, substract quita el monto 
         saldo = saldo.subtract(monto);  
     }
     //Cliclo 4: abonar 
