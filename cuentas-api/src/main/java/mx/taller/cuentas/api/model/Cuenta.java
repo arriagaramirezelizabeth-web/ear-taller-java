@@ -6,6 +6,7 @@ import lombok.Getter;
 import mx.taller.cuentas.api.exception.SaldoInsuficienteException;
 import mx.taller.cuentas.api.exception.DatoInvalidoException;
 import mx.taller.cuentas.api.exception.MontoInvalidoException;
+import mx.taller.cuentas.api.util.MontoUtil;
 
 //si se pone el setter o getter a nivel cuenta genera de todo, pero si solo quiero uno se los puedo poner. anivel atributo
 @Getter 
@@ -34,6 +35,7 @@ public class Cuenta {
         this.nombre = nombre;
         this.saldo = saldo;
     }
+    /*
     // Ciclo 8
     public void cargar(BigDecimal monto) {
         //Cliclo 7:
@@ -48,8 +50,20 @@ public class Cuenta {
         saldo = saldo.subtract(monto);  
     
     }
+    */
+
+    public void cargar(BigDecimal monto) {
+        MontoUtil.validarPositivo(monto);
+
+        if (saldo.compareTo(monto) < 0) {
+            throw new SaldoInsuficienteException("Saldo insuficiente ");
+        }
+
+     saldo = saldo.subtract(monto);
+    }
+    
     //Cliclo 4: abonar 
-    public void abonar(BigDecimal monto) {
+    /* public void abonar(BigDecimal monto) {
         // Adicion Ciclo 5 
         if (monto == null || monto.compareTo(BigDecimal.ZERO) <= 0) {
         throw new MontoInvalidoException(
@@ -58,4 +72,11 @@ public class Cuenta {
         saldo = saldo.add(monto);
     }
     //
+    */
+    public void abonar(BigDecimal monto) {
+
+        MontoUtil.validarPositivo(monto);
+
+        saldo = saldo.add(monto);
+    }
 }
