@@ -41,5 +41,9 @@ public class Cuenta {
         }
         saldo = saldo.subtract(monto);  
     }
+    //Cliclo 4: abonar 
+    public void abonar(BigDecimal monto) {
+        saldo = saldo.add(monto);
+    }
 
 }

@@ -66,11 +66,29 @@ public void preparar(){
     }
 //prueba 3 
 @Test 
+    @DisplayName("Ciclo 3: no permite crear una cuenta con saldo negativo")
     void saldoinicialNegativo() {
         assertThrows(MontoInvalidoException.class,()-> new Cuenta (
             "1805",
             "Ana Maria",
             new BigDecimal("-1"))
+        );
+    }
+
+//prueba 4
+    @Test
+    @DisplayName("Ciclo 4: abonar incrementa el saldo de la cuenta")
+        void abonarIncrementaSaldo() {
+
+            // Ejecutar la operación
+            cuenta.abonar(new BigDecimal("50.00"));
+
+            // Comprobar el resultado
+            assertEquals(
+            0,
+            cuenta.getSaldo().compareTo(
+               new BigDecimal("150.00")
+            )
         );
     }
 
