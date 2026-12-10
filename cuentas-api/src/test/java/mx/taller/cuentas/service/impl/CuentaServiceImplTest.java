@@ -20,6 +20,7 @@ import mx.taller.cuentas.service.NumeroCuentaService;
 import java.util.Optional;
 import mx.taller.cuentas.api.exception.CuentaNoEncontradaException;
 import java.util.List;
+import mx.taller.cuentas.api.exception.CuentaConSaldoException;
 
 /**
  * Material base del módulo 6: esqueleto vacío. Aquí van las anotaciones de
@@ -192,5 +193,27 @@ class CuentaServiceImplTest {
         cuentaService.cerrar(1L);
 
         verify(cuentaRepository).deleteById(1L);
+    }
+    //Prueba 9 
+    @Test
+    @DisplayName("P9: cerrar una cuenta con saldo lanza excepción")
+    void cerrarCuentaConSaldo() {
+
+        Cuenta cuenta = new Cuenta(
+            "1000000000",
+            "Rocio Juarez",
+            new BigDecimal("100.00")
+        );
+
+        cuenta.setId(1L);
+
+        when(cuentaRepository.findById(1L))
+            .thenReturn(Optional.of(cuenta));
+
+        assertThrows(CuentaConSaldoException.class,
+            () -> cuentaService.cerrar(1L));
+
+        verify(cuentaRepository, never())
+            .deleteById(anyLong());
     }
 }

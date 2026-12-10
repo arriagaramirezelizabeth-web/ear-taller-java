@@ -12,6 +12,7 @@ import mx.taller.cuentas.api.repository.CuentaRepository;
 import mx.taller.cuentas.service.NumeroCuentaService;
 
 import mx.taller.cuentas.api.exception.CuentaNoEncontradaException;
+import mx.taller.cuentas.api.exception.CuentaConSaldoException;
 
 /**
  * Material base del módulo 6: esqueleto. Cada método se construye con una
@@ -65,8 +66,13 @@ public class CuentaServiceImpl implements CuentaService {
     @Override
     public void cerrar(Long id) {
         //throw new UnsupportedOperationException("Pendiente: cerrar"); //desde base
-           consultar(id); //anadido en P7
-            cuentaRepository.deleteById(id);//agregado en P8
+           Cuenta cuenta = consultar(id); //añadido en P7 y modificado p9 
+           //if añadido en p9
+           if (cuenta.getSaldo().compareTo(BigDecimal.ZERO) > 0) {
+            throw new CuentaConSaldoException(
+                "No se puede cerrar una cuenta con saldo");
+            }
+        cuentaRepository.deleteById(id);//agregado en P8
     }
     
 
