@@ -24,26 +24,29 @@ public class CuentaServiceImpl implements CuentaService {
         CuentaRepository cuentaRepository,
         NumeroCuentaService numeroCuentaService) {
 
-    this.cuentaRepository = cuentaRepository;
-    this.numeroCuentaService = numeroCuentaService;
-}
-    //Modifico el método abrir para que cree una cuenta con el número generado y la guarde en el repositorio
+        this.cuentaRepository = cuentaRepository;
+        this.numeroCuentaService = numeroCuentaService;
+    }
+    //Modifica 
     @Override
     public Cuenta abrir(String titular, BigDecimal saldoInicial) {
         String numero = numeroCuentaService.siguiente();
         Cuenta cuenta = new Cuenta(numero, titular, saldoInicial);
         return cuentaRepository.save(cuenta);
     }
-
+    //Prueba 2 
     @Override
     public Cuenta consultar(Long id) {
-        throw new UnsupportedOperationException("Pendiente: consultar");
+        //throw new UnsupportedOperationException("Pendiente: consultar");
+        return cuentaRepository.findById(id).get();
     }
 
     @Override
     public List<Cuenta> listar() {
-        throw new UnsupportedOperationException("Pendiente: listar");
+        throw new UnsupportedOperationException("Pendiente: listar"); 
+        
     }
+    
 
     @Override
     public Cuenta actualizarTitular(Long id, String titular) {
@@ -54,4 +57,6 @@ public class CuentaServiceImpl implements CuentaService {
     public void cerrar(Long id) {
         throw new UnsupportedOperationException("Pendiente: cerrar");
     }
+    
+
 }

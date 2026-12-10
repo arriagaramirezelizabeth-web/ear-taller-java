@@ -17,6 +17,8 @@ import mx.taller.cuentas.api.model.Cuenta;
 import mx.taller.cuentas.api.repository.CuentaRepository;
 import mx.taller.cuentas.service.NumeroCuentaService;
 
+import java.util.Optional;
+
 /**
  * Material base del módulo 6: esqueleto vacío. Aquí van las anotaciones de
  * Mockito, los dobles de prueba y cada prueba, una a la vez y antes de su código.
@@ -33,6 +35,7 @@ class CuentaServiceImplTest {
     @InjectMocks
     private CuentaServiceImpl cuentaService;
 
+    //Prueba 1 
     @Test
     @DisplayName("P1: abrir crea y guarda una cuenta")
     void abrirCuenta() {
@@ -61,5 +64,24 @@ class CuentaServiceImplTest {
 
         verify(numeroCuentaService).siguiente();
         verify(cuentaRepository).save(any(Cuenta.class));
+    }
+    //Prueba 2
+    @Test
+    @DisplayName("P2: consultar devuelve una cuenta existente")
+    void consultarCuentaExistente() {
+
+        Cuenta cuenta = new Cuenta(
+            "1000000000",
+            "Ana López",
+         new BigDecimal("100.00")
+     );
+
+        cuenta.setId(1L);
+
+        when(cuentaRepository.findById(1L))
+        .thenReturn(Optional.of(cuenta));
+
+        Cuenta resultado = cuentaService.consultar(1L);
+        assertSame(cuenta, resultado);
     }
 }
