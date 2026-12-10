@@ -209,4 +209,17 @@ public void preparar(){
         cuenta.actualizarTitular("Ana María López");
         assertEquals("Ana María López", cuenta.getNombre());
     }
+    //Ciclo 15: Cambio modificado en M06-dia6
+    @Test
+    @DisplayName("Ciclo 15: actualizar titular vacío o nulo lanza excepción")
+    void actualizarTitularInvalido() {
+
+        String nombreOriginal = cuenta.getNombre();
+        assertThrows(DatoInvalidoException.class,
+            () -> cuenta.actualizarTitular("  "));
+        assertEquals(nombreOriginal, cuenta.getNombre());
+        assertThrows(DatoInvalidoException.class,
+            () -> cuenta.actualizarTitular(null));
+        assertEquals(nombreOriginal, cuenta.getNombre());
+    }
 }

@@ -22,13 +22,16 @@ public class Cuenta {
     //Nuevo contructor, ya mejorado para el punto 2 
    //public Cuenta(String numero, String nombre, BigDecimal saldo) {
     public Cuenta(String numero, String nombre, BigDecimal saldoInicial){
-
+        /* 
         // Ciclo 2: validar nombre
         if (nombre == null || nombre.isBlank()) {
             throw new DatoInvalidoException(
                 "El nombre es obligatorio"
             );
         }
+            */
+        //Ciclo 15: validar nombre
+        validarTitular(nombre);
         //Ciclo 3
         if ( saldoInicial.compareTo(BigDecimal.ZERO)<0 ) {
             throw new MontoInvalidoException(
@@ -112,7 +115,14 @@ public class Cuenta {
     }
     //Ciclo 14
     public void actualizarTitular(String titular) {
-      this.nombre = titular;
+        validarTitular(titular); //ciclo 15
+        this.nombre = titular;
     }
-
+    //Ciclo 15
+    private void validarTitular(String titular) {
+    if (titular == null || titular.isBlank()) {
+            throw new DatoInvalidoException(
+                "El nombre es obligatorio");
+        }
+    }
 }
