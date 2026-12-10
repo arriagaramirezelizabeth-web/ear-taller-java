@@ -19,6 +19,7 @@ import mx.taller.cuentas.service.NumeroCuentaService;
 
 import java.util.Optional;
 import mx.taller.cuentas.api.exception.CuentaNoEncontradaException;
+import java.util.List;
 
 /**
  * Material base del módulo 6: esqueleto vacío. Aquí van las anotaciones de
@@ -96,5 +97,27 @@ class CuentaServiceImplTest {
 
         assertThrows(CuentaNoEncontradaException.class,
             () -> cuentaService.consultar(99L));
+    }
+    //Prueba 4 
+    @Test
+    @DisplayName("P4: listar devuelve todas las cuentas")
+    void listarCuentas() {
+
+        Cuenta cuenta1 = new Cuenta(
+            "1000000000",
+            "Ana López",
+            new BigDecimal("100.00")
+        );
+
+        Cuenta cuenta2 = new Cuenta(
+            "1000000001",
+            "Bea Ruiz",
+            new BigDecimal("0.00")
+        );
+
+        when(cuentaRepository.findAll())
+            .thenReturn(List.of(cuenta1, cuenta2));
+            List<Cuenta> resultado = cuentaService.listar();
+        assertEquals(2, resultado.size());
     }
 }
