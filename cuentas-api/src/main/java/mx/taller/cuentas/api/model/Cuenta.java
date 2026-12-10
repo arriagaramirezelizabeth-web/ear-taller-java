@@ -60,6 +60,13 @@ public class Cuenta {
     */
     //Modificación para refactor antes de paso 8
     public void cargar(BigDecimal monto) {
+
+         // Ciclo 13: validar cuenta bloqueada
+         if (estatus == EstatusCuenta.BLOQUEADA) {
+           throw new CuentaBloqueadaException(
+               "La cuenta está bloqueada");
+        }   
+
         MontoUtil.validarPositivo(monto);
 
         if (saldo.compareTo(monto) < 0) {

@@ -186,4 +186,18 @@ public void preparar(){
         assertEquals(0,
             cuenta.getSaldo().compareTo(new BigDecimal("100.00")));
     }   
+
+    //Ciclo 13
+    @Test
+    @DisplayName("Ciclo 13: una cuenta bloqueada no acepta cargos")
+    void cuentaBloqueadaNoAceptaCargos() {
+
+     cuenta.bloquear();
+
+        assertThrows(CuentaBloqueadaException.class,
+          () -> cuenta.cargar(new BigDecimal("30.00")));
+
+        assertEquals(0,
+          cuenta.getSaldo().compareTo(new BigDecimal("100.00")));
+    }
 }
