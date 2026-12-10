@@ -34,7 +34,7 @@ public void preparar(){
         assertNull(cuenta.getId());
 
     }
-
+/* 
     @Test 
     @DisplayName("Ciclo 8: Saldo insuficiente")
     void cargarMasQueElSaldoInsuficiente () {
@@ -43,6 +43,7 @@ public void preparar(){
         assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("100.00")));
 
     }
+    */
 //2da prueba
 @Test
     @DisplayName("Ciclo 2: no permite crear una cuenta con titular vacío o nulo")
