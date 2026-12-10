@@ -160,4 +160,17 @@ class CuentaServiceImplTest {
 
         verify(cuentaRepository).save(cuenta);
     }
+    //prueba 7 
+    @Test
+    @DisplayName("P7: cerrar una cuenta inexistente lanza excepción")
+    void cerrarCuentaInexistente() {
+
+     when(cuentaRepository.findById(99L))
+          .thenReturn(Optional.empty());
+     assertThrows(CuentaNoEncontradaException.class,
+        () -> cuentaService.cerrar(99L));
+        //anyLog() cualquier valor de tipo long. Junto con never(), nos permite comprobar que el repositorio no intentó eliminar ninguna cuenta
+     verify(cuentaRepository, never())
+        .deleteById(anyLong());
+    }
 }

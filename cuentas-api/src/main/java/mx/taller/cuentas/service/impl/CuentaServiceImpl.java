@@ -64,7 +64,8 @@ public class CuentaServiceImpl implements CuentaService {
 
     @Override
     public void cerrar(Long id) {
-        throw new UnsupportedOperationException("Pendiente: cerrar");
+        //throw new UnsupportedOperationException("Pendiente: cerrar"); //desde base
+           consultar(id); //anadido en P7
     }
     
 
