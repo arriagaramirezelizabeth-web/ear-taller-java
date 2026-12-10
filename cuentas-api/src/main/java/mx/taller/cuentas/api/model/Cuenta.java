@@ -8,6 +8,7 @@ import mx.taller.cuentas.api.exception.DatoInvalidoException;
 import mx.taller.cuentas.api.exception.MontoInvalidoException;
 import mx.taller.cuentas.api.util.MontoUtil;
 import mx.taller.cuentas.api.enums.EstatusCuenta;
+import mx.taller.cuentas.api.exception.CuentaBloqueadaException;
 
 //si se pone el setter o getter a nivel cuenta genera de todo, pero si solo quiero uno se los puedo poner. anivel atributo
 @Getter 
@@ -80,6 +81,12 @@ public class Cuenta {
     //
     */
     public void abonar(BigDecimal monto) {
+
+        // Ciclo 12: validar estatus
+        if (estatus == EstatusCuenta.BLOQUEADA) {
+            throw new CuentaBloqueadaException(
+                "La cuenta está bloqueada");
+        }
 
         MontoUtil.validarPositivo(monto);
         saldo = saldo.add(monto);

@@ -17,6 +17,7 @@ import mx.taller.cuentas.api.exception.DatoInvalidoException;
 import mx.taller.cuentas.api.exception.SaldoInsuficienteException;
 import mx.taller.cuentas.api.exception.MontoInvalidoException;
 import mx.taller.cuentas.api.enums.EstatusCuenta;
+import mx.taller.cuentas.api.exception.CuentaBloqueadaException;
 
 public class CuentaTest {
 private Cuenta cuenta;
@@ -171,4 +172,18 @@ public void preparar(){
 
         assertEquals(EstatusCuenta.ACTIVA, cuenta.getEstatus());
     }
+
+    //Ciclo 12
+    @Test
+    @DisplayName("Ciclo 12: una cuenta bloqueada no acepta abonos")
+    void cuentaBloqueadaNoAceptaAbonos() {
+
+        cuenta.bloquear();
+
+        assertThrows(CuentaBloqueadaException.class,
+            () -> cuenta.abonar(new BigDecimal("50.00")));
+
+        assertEquals(0,
+            cuenta.getSaldo().compareTo(new BigDecimal("100.00")));
+    }   
 }
