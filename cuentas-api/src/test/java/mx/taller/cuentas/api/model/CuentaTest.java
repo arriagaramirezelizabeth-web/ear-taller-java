@@ -150,5 +150,25 @@ public void preparar(){
 
         assertEquals(EstatusCuenta.ACTIVA, cuenta.getEstatus());
     }
+    
+    //Ciclo 10
+    @Test
+    @DisplayName("Ciclo 10: bloquear cambia el estatus de la cuenta")
+    void bloquearCuenta() {
 
+        cuenta.bloquear();
+
+        assertEquals(EstatusCuenta.BLOQUEADA, cuenta.getEstatus());
+    }
+    //ciclo 11 
+    @Test
+    @DisplayName("Ciclo 11: desbloquear devuelve la cuenta a activa")
+    void desbloquearCuenta() {
+        //Nace activa, por eso  bloqueo primero 
+        cuenta.bloquear();
+
+        cuenta.desbloquear();
+
+        assertEquals(EstatusCuenta.ACTIVA, cuenta.getEstatus());
+    }
 }

@@ -85,7 +85,13 @@ public class Cuenta {
         saldo = saldo.add(monto);
     }
 
-    
-
+    //Ciclo 10: bloquear cuenta    
+    public void bloquear() {
+         this.estatus = EstatusCuenta.BLOQUEADA;
+    }
+    //Ciclo 11
+    public void desbloquear() {
+          this.estatus = EstatusCuenta.ACTIVA;
+    }
 
 }
