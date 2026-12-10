@@ -173,4 +173,24 @@ class CuentaServiceImplTest {
      verify(cuentaRepository, never())
         .deleteById(anyLong());
     }
+    //Prueba 8
+    @Test
+    @DisplayName("P8: cerrar una cuenta sin saldo la elimina")
+    void cerrarCuentaSinSaldo() {
+
+        Cuenta cuenta = new Cuenta(
+            "1000000000",
+            "Rocio Juarez",
+            new BigDecimal("0.00")
+        );
+
+        cuenta.setId(1L);
+
+        when(cuentaRepository.findById(1L))
+            .thenReturn(Optional.of(cuenta));
+
+        cuentaService.cerrar(1L);
+
+        verify(cuentaRepository).deleteById(1L);
+    }
 }

@@ -66,6 +66,7 @@ public class CuentaServiceImpl implements CuentaService {
     public void cerrar(Long id) {
         //throw new UnsupportedOperationException("Pendiente: cerrar"); //desde base
            consultar(id); //anadido en P7
+            cuentaRepository.deleteById(id);//agregado en P8
     }
     
 
