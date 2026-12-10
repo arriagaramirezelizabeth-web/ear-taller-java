@@ -3,7 +3,7 @@ package mx.taller.cuentas.service;
 import java.math.BigDecimal;
 import java.util.List;
 
-import mx.taller.cuentas.model.Cuenta;
+import mx.taller.cuentas.api.model.Cuenta;
 
 /** Material base del módulo 6: el contrato del servicio de cuentas. */
 public interface CuentaService {

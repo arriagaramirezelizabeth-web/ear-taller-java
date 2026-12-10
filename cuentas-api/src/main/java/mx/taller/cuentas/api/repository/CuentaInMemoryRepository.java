@@ -1,4 +1,4 @@
-package mx.taller.cuentas.repository;
+package mx.taller.cuentas.api.repository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,7 +9,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import org.springframework.stereotype.Repository;
 
-import mx.taller.cuentas.model.Cuenta;
+import mx.taller.cuentas.api.model.Cuenta;
 
 /**
  * Material base del módulo 6: guarda las cuentas en memoria mientras no hay

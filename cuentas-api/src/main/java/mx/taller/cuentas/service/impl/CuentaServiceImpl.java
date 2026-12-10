@@ -5,8 +5,11 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import mx.taller.cuentas.model.Cuenta;
+import mx.taller.cuentas.api.model.Cuenta;
 import mx.taller.cuentas.service.CuentaService;
+
+import mx.taller.cuentas.api.repository.CuentaRepository;
+import mx.taller.cuentas.service.NumeroCuentaService;
 
 /**
  * Material base del módulo 6: esqueleto. Cada método se construye con una
@@ -14,10 +17,22 @@ import mx.taller.cuentas.service.CuentaService;
  */
 @Service
 public class CuentaServiceImpl implements CuentaService {
+    private final CuentaRepository cuentaRepository;
+    private final NumeroCuentaService numeroCuentaService;
+    //Contructor 
+    public CuentaServiceImpl(
+        CuentaRepository cuentaRepository,
+        NumeroCuentaService numeroCuentaService) {
 
+    this.cuentaRepository = cuentaRepository;
+    this.numeroCuentaService = numeroCuentaService;
+}
+    //Modifico el método abrir para que cree una cuenta con el número generado y la guarde en el repositorio
     @Override
     public Cuenta abrir(String titular, BigDecimal saldoInicial) {
-        throw new UnsupportedOperationException("Pendiente: abrir");
+        String numero = numeroCuentaService.siguiente();
+        Cuenta cuenta = new Cuenta(numero, titular, saldoInicial);
+        return cuentaRepository.save(cuenta);
     }
 
     @Override
