@@ -120,4 +120,18 @@ class CuentaServiceImplTest {
             List<Cuenta> resultado = cuentaService.listar();
         assertEquals(2, resultado.size());
     }
+    //Prueba 5 
+    @Test
+    @DisplayName("P5: actualizar una cuenta inexistente lanza excepción")
+    void actualizarCuentaInexistente() {
+
+        when(cuentaRepository.findById(99L))
+            .thenReturn(Optional.empty());
+        assertThrows(CuentaNoEncontradaException.class,
+            () -> cuentaService.actualizarTitular(
+                99L, "Ana María López"));
+                //verify(..., never())	Comprueba que nunca se llamó al método.
+        verify(cuentaRepository, never())
+            .save(any(Cuenta.class));
+    }
 }
