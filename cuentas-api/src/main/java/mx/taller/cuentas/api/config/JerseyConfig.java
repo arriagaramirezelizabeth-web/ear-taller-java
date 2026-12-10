@@ -5,6 +5,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import mx.taller.cuentas.api.resource.CuentaResource;
+import mx.taller.cuentas.api.exception.mapper.RecursoNoEncontradoExceptionMapper;
 
 //Esta clase se encarga de registrar nuestros recursos en Jersey para que puedan recibir peticiones HTTP
 @Configuration
@@ -16,7 +17,9 @@ public class JerseyConfig {
         ResourceConfig config = new ResourceConfig();
 
         config.register(CuentaResource.class);
+        config.register(RecursoNoEncontradoExceptionMapper.class);
 
         return config;
     }
+    
 }

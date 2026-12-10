@@ -12,6 +12,8 @@ import jakarta.ws.rs.core.MediaType;
 
 import mx.taller.cuentas.api.model.Cuenta;
 import mx.taller.cuentas.service.CuentaService;
+import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.core.Response;
 
 @Component
 @Path("/cuentas")
@@ -28,5 +30,14 @@ public class CuentaResource {
     @GET
     public List<Cuenta> listar() {
         return cuentaService.listar();
+    }
+
+    // GET: consultar una cuenta por ID
+    @GET
+    @Path("/{id}")
+    public Response consultar(@PathParam("id") Long id) {
+
+        return Response.ok(cuentaService.consultar(id))
+            .build();
     }
 }
