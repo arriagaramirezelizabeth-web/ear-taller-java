@@ -18,6 +18,7 @@ import mx.taller.cuentas.api.repository.CuentaRepository;
 import mx.taller.cuentas.service.NumeroCuentaService;
 
 import java.util.Optional;
+import mx.taller.cuentas.api.exception.CuentaNoEncontradaException;
 
 /**
  * Material base del módulo 6: esqueleto vacío. Aquí van las anotaciones de
@@ -83,5 +84,17 @@ class CuentaServiceImplTest {
 
         Cuenta resultado = cuentaService.consultar(1L);
         assertSame(cuenta, resultado);
+    }
+    //PRUEBA 3 
+    @Test
+    @DisplayName("P3: consultar una cuenta inexistente lanza excepción")
+    void consultarCuentaInexistente() {
+
+        when(cuentaRepository.findById(99L))
+            .thenReturn(Optional.empty());
+            //Aquí utilizamos Optional.empty() para simular que el repositorio no encontró ninguna cuenta con el ID 99.
+
+        assertThrows(CuentaNoEncontradaException.class,
+            () -> cuentaService.consultar(99L));
     }
 }
