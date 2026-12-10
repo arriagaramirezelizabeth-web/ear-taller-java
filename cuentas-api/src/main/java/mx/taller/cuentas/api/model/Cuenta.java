@@ -110,5 +110,9 @@ public class Cuenta {
     public void setId(Long id) {
     this.id = id;
     }
+    //Ciclo 14
+    public void actualizarTitular(String titular) {
+      this.nombre = titular;
+    }
 
 }

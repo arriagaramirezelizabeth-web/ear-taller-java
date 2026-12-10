@@ -202,4 +202,11 @@ public void preparar(){
         assertEquals(0,
           cuenta.getSaldo().compareTo(new BigDecimal("100.00")));
     }
+    //Ciclo 14: Cambio modificado en M06-dia6
+    @Test
+    @DisplayName("Ciclo 14: actualizar titular cambia el nombre")
+    void actualizarTitularCambiaNombre() {
+        cuenta.actualizarTitular("Ana María López");
+        assertEquals("Ana María López", cuenta.getNombre());
+    }
 }
