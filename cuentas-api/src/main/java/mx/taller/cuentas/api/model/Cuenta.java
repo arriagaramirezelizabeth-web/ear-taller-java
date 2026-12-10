@@ -107,5 +107,8 @@ public class Cuenta {
     public void desbloquear() {
           this.estatus = EstatusCuenta.ACTIVA;
     }
+    public void setId(Long id) {
+    this.id = id;
+    }
 
 }
