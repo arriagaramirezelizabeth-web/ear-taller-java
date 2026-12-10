@@ -216,7 +216,7 @@ class CuentaServiceImplTest {
         verify(cuentaRepository, never())
             .deleteById(anyLong());
     }
-    //Prueba 10
+    //Prueba 10, cierrer modulo M06
     @Test
     @DisplayName("P10: si el repositorio falla al borrar, propaga la excepción")
     void cerrarCuentaFallaRepositorio() {
