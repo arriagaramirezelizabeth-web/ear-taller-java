@@ -15,6 +15,11 @@ import mx.taller.cuentas.service.CuentaService;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.core.Response;
 
+import java.net.URI;
+import jakarta.ws.rs.POST;
+import mx.taller.cuentas.api.dto.CuentaRequestDto;
+import mx.taller.cuentas.api.model.Cuenta;
+
 @Component
 @Path("/cuentas")
 @Produces(MediaType.APPLICATION_JSON)
@@ -38,6 +43,21 @@ public class CuentaResource {
     public Response consultar(@PathParam("id") Long id) {
 
         return Response.ok(cuentaService.consultar(id))
+            .build();
+    }
+
+    // POST: abrir una cuenta
+    @POST
+    public Response abrir(CuentaRequestDto dto) {
+
+        Cuenta cuenta = cuentaService.abrir(
+         dto.getTitular(),
+         dto.getSaldoInicial()
+        );
+
+        return Response.created(
+            URI.create("/cuentas/" + cuenta.getId()))
+            .entity(cuenta)
             .build();
     }
 }

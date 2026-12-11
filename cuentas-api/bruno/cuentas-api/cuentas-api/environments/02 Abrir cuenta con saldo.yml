@@ -1,0 +1,22 @@
+info:
+  name: 02 Abrir cuenta con saldo
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:8081/cuentas
+  body:
+    type: json
+    data: |-
+      {
+          "titular": "Rocio Juarez",
+          "saldoInicial": 100.00
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
