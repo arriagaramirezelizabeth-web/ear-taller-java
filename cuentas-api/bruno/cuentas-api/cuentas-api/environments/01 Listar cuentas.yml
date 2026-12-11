@@ -6,7 +6,10 @@ info:
 http:
   method: GET
   url: http://localhost:8081/cuentas
-  auth: inherit
+  auth:
+    type: basic
+    username: taller
+    password: taller123
 
 settings:
   encodeUrl: true

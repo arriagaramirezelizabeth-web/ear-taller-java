@@ -1,0 +1,25 @@
+info:
+  name: 14 Abrir con contraseña incorrecta
+  type: http
+  seq: 14
+
+http:
+  method: GET
+  url: http://localhost:8081/cuentas
+  body:
+    type: json
+    data: |-
+      {
+          "titular": "Carla Díaz",
+          "saldoInicial": 10
+      }
+  auth:
+    type: basic
+    username: taller
+    password: otra
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
