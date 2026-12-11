@@ -20,6 +20,8 @@ import jakarta.ws.rs.POST;
 import mx.taller.cuentas.api.dto.CuentaRequestDto;
 import mx.taller.cuentas.api.model.Cuenta;
 
+import jakarta.ws.rs.PUT;
+
 @Component
 @Path("/cuentas")
 @Produces(MediaType.APPLICATION_JSON)
@@ -59,5 +61,17 @@ public class CuentaResource {
             URI.create("/cuentas/" + cuenta.getId()))
             .entity(cuenta)
             .build();
+    }
+    // PUT: actualizar titular
+    @PUT
+    @Path("/{id}")
+    public Response actualizarTitular(
+          @PathParam("id") Long id,
+          CuentaRequestDto dto) {
+
+     Cuenta cuenta = cuentaService.actualizarTitular(
+         id, dto.getTitular());
+
+     return Response.ok(cuenta).build();
     }
 }
