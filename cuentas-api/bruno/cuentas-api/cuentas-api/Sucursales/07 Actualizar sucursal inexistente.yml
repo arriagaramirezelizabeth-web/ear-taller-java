@@ -1,0 +1,22 @@
+info:
+  name: 07 Actualizar sucursal inexistente
+  type: http
+  seq: 7
+
+http:
+  method: PUT
+  url: http://localhost:8081/sucursales/99
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Sucursal Reforma",
+        "ciudad": "Puebla"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

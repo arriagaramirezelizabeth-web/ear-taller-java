@@ -1,0 +1,15 @@
+info:
+  name: 08 Eliminar sucursal
+  type: http
+  seq: 8
+
+http:
+  method: DELETE
+  url: http://localhost:8081/sucursales/1
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,23 @@
+info:
+  name: 02 Crear sucursal
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:8081/sucursales
+  body:
+    type: json
+    data: |-
+      {
+        "clave": "SUC-001",
+        "nombre": "Sucursal Centro",
+        "ciudad": "CDMX"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
