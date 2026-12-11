@@ -1,0 +1,22 @@
+info:
+  name: 03 Abrir cuenta sin saldo
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: http://localhost:8081/cuentas
+  body:
+    type: json
+    data: |-
+      {
+          "titular": "Bea Ruiz",
+          "saldoInicial": 0.00
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
